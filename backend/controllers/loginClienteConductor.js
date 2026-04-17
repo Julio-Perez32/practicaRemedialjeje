@@ -1,17 +1,17 @@
 import jsonwebtoken from "jsonwebtoken";
 import bcrypt from "bcryptjs";
 
-import customerModel from "../models/clientes.js";
+import conductorModel from "../models/conductores.js";
 import { config } from "../config.js";
 
-const loginCustomerController = {};
-loginCustomerController.login = async (req, res) => {
+const loginConductorController = {};
+loginConductorController.login = async (req, res) => {
   try {
   // solicitar los datos (el front debe enviar la contraseña en claro en `password`)
   const { email, password } = req.body;
 
     //verificar que existe el correo en la bd
-    const userfound = await customerModel.findOne({ email });
+    const userfound = await conductorModel.findOne({ email });
 
     if (!userfound) {
       return res.status(404).json({ message: "Customer not found" });
@@ -80,4 +80,4 @@ loginCustomerController.login = async (req, res) => {
   }
 };
 
-export default loginCustomerController;
+export default loginConductorController;
